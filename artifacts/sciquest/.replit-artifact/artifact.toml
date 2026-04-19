@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SciQuest"
+version = "1.0.0"
+id = "artifacts/sciquest"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23873
+
+[services.development]
+run = "pnpm --filter @workspace/sciquest run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sciquest", "run", "build" ]
+publicDir = "artifacts/sciquest/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23873"
+BASE_PATH = "/"

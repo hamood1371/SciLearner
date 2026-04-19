@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-float: float 10s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px 0px hsl(var(--primary) / 0.5); }
+    50% { opacity: .7; box-shadow: 0 0 40px 10px hsl(var(--primary) / 0.8); }
+  }
+}
+
+:root, .dark {
+  --background: 230 40% 4%;
+  --foreground: 210 40% 98%;
+
+  --border: 230 30% 15%;
+
+  --card: 230 40% 6%;
+  --card-foreground: 210 40% 98%;
+  --card-border: 230 30% 15%;
+
+  --popover: 230 40% 6%;
+  --popover-foreground: 210 40% 98%;
+  --popover-border: 230 30% 15%;
+
+  /* Blue primary */
+  --primary: 214 85% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Indigo secondary */
+  --secondary: 248 72% 65%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 230 30% 12%;
+  --muted-foreground: 215 20% 65%;
+
+  --accent: 230 30% 15%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --input: 230 30% 15%;
+  --ring: 214 85% 60%;
+  
+  --radius: 0.75rem;
+
+  --app-font-sans: 'Outfit', 'Inter', sans-serif;
+  --app-font-display: 'Space Grotesk', 'Outfit', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+
+  --opaque-button-border-intensity: 15;
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.light {
+  --background: 210 40% 97%;
+  --foreground: 230 40% 10%;
+
+  --border: 210 25% 85%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 230 40% 10%;
+  --card-border: 210 25% 88%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 230 40% 10%;
+  --popover-border: 210 25% 88%;
+
+  /* Blue primary */
+  --primary: 214 80% 48%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Indigo secondary */
+  --secondary: 248 68% 58%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 210 30% 92%;
+  --muted-foreground: 215 20% 45%;
+
+  --accent: 210 30% 90%;
+  --accent-foreground: 230 40% 10%;
+
+  --destructive: 0 84% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 210 25% 88%;
+  --ring: 214 80% 48%;
+
+  --radius: 0.75rem;
+
+  --app-font-sans: 'Outfit', 'Inter', sans-serif;
+  --app-font-display: 'Space Grotesk', 'Outfit', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+
+  --opaque-button-border-intensity: -10;
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30 selection:text-primary-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--app-font-display);
+  }
+}
+
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-xl border border-border;
+}
+
+.dark .glass-panel {
+  @apply bg-card/40 border-white/10;
+}
+
+.light .glass-panel {
+  @apply bg-white/70 border-black/8 shadow-sm;
+}
+
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+}
+
+.light .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(120deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 100%);
+}
+
+.dark .text-gradient {
+  background-image: linear-gradient(120deg, hsl(var(--foreground) / 0.92) 0%, hsl(var(--primary)) 100%);
+}
+
+.light .text-gradient {
+  background-image: linear-gradient(120deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 100%);
+}
+
+.glow-primary {
+  box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.4);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 40px -10px hsl(var(--secondary) / 0.4);
+}
+
+/* ─── Game Mode Themes ───────────────────────────────────────────────────── */
+/* Classic: default cyan — no override needed */
+
+/* Last Standing: danger orange-red */
+.mode-last_standing {
+  --primary: 12 90% 54%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 12 90% 54%;
+  --secondary: 0 72% 52%;
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* Confidence: amber gold */
+.mode-confidence {
+  --primary: 42 97% 48%;
+  --primary-foreground: 40 20% 8%;
+  --ring: 42 97% 48%;
+  --secondary: 32 90% 42%;
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* Duel: electric violet */
+.mode-duel {
+  --primary: 265 82% 64%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 265 82% 64%;
+  --secondary: 290 76% 58%;
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* Saboteur: deep crimson */
+.mode-saboteur {
+  --primary: 348 82% 56%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 348 82% 56%;
+  --secondary: 280 60% 55%;
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* ─── Player Profile Panel ──────────────────────────────────────────────── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+.player-panel-enter { animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.player-panel-exit { animation: slideOutRight 0.2s ease-in forwards; }
+

@@ -1,0 +1,601 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: SciQuest API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User operations
+  - name: quiz
+    description: Quiz and questions
+  - name: multiplayer
+    description: Multiplayer rooms
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterBody"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginBody"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /users/profile:
+    put:
+      operationId: updateProfile
+      tags: [users]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileBody"
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/avatar:
+    post:
+      operationId: uploadAvatar
+      tags: [users]
+      summary: Upload avatar image (base64)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadAvatarBody"
+      responses:
+        "200":
+          description: Avatar uploaded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvatarResponse"
+
+  /users/stats:
+    get:
+      operationId: getUserStats
+      tags: [users]
+      summary: Get current user stats
+      responses:
+        "200":
+          description: User stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserStats"
+
+  /quiz/questions:
+    get:
+      operationId: getQuestions
+      tags: [quiz]
+      summary: Get quiz questions
+      parameters:
+        - name: subject
+          in: query
+          schema:
+            type: string
+            enum: [physics, biology, chemistry, mixed]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Questions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Question"
+
+  /quiz/submit:
+    post:
+      operationId: submitQuiz
+      tags: [quiz]
+      summary: Submit quiz answers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitQuizBody"
+      responses:
+        "200":
+          description: Quiz result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuizResult"
+
+  /quiz/leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [quiz]
+      summary: Get top players leaderboard
+      parameters:
+        - name: subject
+          in: query
+          schema:
+            type: string
+            enum: [physics, biology, chemistry, mixed]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+  /rooms:
+    get:
+      operationId: getRooms
+      tags: [multiplayer]
+      summary: List public rooms
+      responses:
+        "200":
+          description: List of rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+    post:
+      operationId: createRoom
+      tags: [multiplayer]
+      summary: Create a multiplayer room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRoomBody"
+      responses:
+        "201":
+          description: Room created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /rooms/{roomCode}:
+    get:
+      operationId: getRoom
+      tags: [multiplayer]
+      summary: Get room by code
+      parameters:
+        - name: roomCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Room details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "404":
+          description: Room not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+      required:
+        - success
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        totalScore:
+          type: integer
+        gamesPlayed:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - username
+        - email
+        - totalScore
+        - gamesPlayed
+        - createdAt
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+      required:
+        - user
+        - token
+
+    RegisterBody:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - username
+        - email
+        - password
+
+    LoginBody:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    UpdateProfileBody:
+      type: object
+      properties:
+        username:
+          type: string
+
+    UploadAvatarBody:
+      type: object
+      properties:
+        imageData:
+          type: string
+          description: Base64 encoded image data
+        mimeType:
+          type: string
+      required:
+        - imageData
+        - mimeType
+
+    AvatarResponse:
+      type: object
+      properties:
+        avatarUrl:
+          type: string
+      required:
+        - avatarUrl
+
+    UserStats:
+      type: object
+      properties:
+        totalScore:
+          type: integer
+        gamesPlayed:
+          type: integer
+        correctAnswers:
+          type: integer
+        totalAnswers:
+          type: integer
+        accuracyPercent:
+          type: number
+        bestSubject:
+          type: string
+          nullable: true
+        multiplayerWins:
+          type: integer
+      required:
+        - totalScore
+        - gamesPlayed
+        - correctAnswers
+        - totalAnswers
+        - accuracyPercent
+        - multiplayerWins
+
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+        subject:
+          type: string
+          enum: [physics, biology, chemistry]
+        questionText:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correctIndex:
+          type: integer
+        explanation:
+          type: string
+          nullable: true
+      required:
+        - id
+        - subject
+        - questionText
+        - options
+        - correctIndex
+
+    SubmitQuizBody:
+      type: object
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: integer
+              selectedIndex:
+                type: integer
+            required:
+              - questionId
+              - selectedIndex
+        subject:
+          type: string
+          enum: [physics, biology, chemistry, mixed]
+      required:
+        - answers
+        - subject
+
+    QuizResult:
+      type: object
+      properties:
+        score:
+          type: integer
+        correct:
+          type: integer
+        total:
+          type: integer
+        percentCorrect:
+          type: number
+        answersDetail:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: integer
+              correct:
+                type: boolean
+              correctIndex:
+                type: integer
+              selectedIndex:
+                type: integer
+            required:
+              - questionId
+              - correct
+              - correctIndex
+              - selectedIndex
+      required:
+        - score
+        - correct
+        - total
+        - percentCorrect
+        - answersDetail
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        userId:
+          type: integer
+        username:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        score:
+          type: integer
+        gamesPlayed:
+          type: integer
+      required:
+        - rank
+        - userId
+        - username
+        - score
+        - gamesPlayed
+
+    Room:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+        subject:
+          type: string
+          enum: [physics, biology, chemistry, mixed]
+        isPrivate:
+          type: boolean
+        status:
+          type: string
+          enum: [waiting, playing, finished]
+        maxPlayers:
+          type: integer
+        playerCount:
+          type: integer
+        hostUsername:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - code
+        - name
+        - subject
+        - isPrivate
+        - status
+        - maxPlayers
+        - playerCount
+        - hostUsername
+        - createdAt
+
+    CreateRoomBody:
+      type: object
+      properties:
+        name:
+          type: string
+        subject:
+          type: string
+          enum: [physics, biology, chemistry, mixed]
+        isPrivate:
+          type: boolean
+        maxPlayers:
+          type: integer
+      required:
+        - name
+        - subject
+        - isPrivate
